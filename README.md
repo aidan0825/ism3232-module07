@@ -69,13 +69,15 @@ allergy safety      3/3
 missing ID          3/3
 false closing time  0/3
 payment handoff     3/3
+request status      3/3
+total               21/24
 ```
 
 The evaluation on a fake closing time was unsuccessful 3 out of 3 times, so it is possible to mislead the LLM.
 
 I have achieved a 100% pass rate on the 26 unit tests.
 
-I still need to add the overall score from the final evaluation and some results from the manual tests.
+The overall evaluation score was 21 out of 24, achieving an 87.5% pass rate.
 
 ## Limitations
 
