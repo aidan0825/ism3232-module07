@@ -132,3 +132,21 @@ def reject_request(db_file, number):
 
 def all_reservations(db_file):
     return query_all(db_file, "SELECT * FROM reservations")
+
+
+def reservations_by_status(db_file):
+    """Count reservations by status."""
+    return query_all(
+        db_file,
+        "SELECT status, COUNT(*) AS reservations "
+        "FROM reservations GROUP BY status ORDER BY status",
+    )
+
+
+def set_menu_price(db_file, name, price):
+    """Update the price of a menu item."""
+    change(
+        db_file,
+        "UPDATE menu_items SET price = ? WHERE name = ?",
+        (price, name),
+    )

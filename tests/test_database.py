@@ -61,3 +61,22 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert reservation["reservation_date"] == "2026-12-05"
     assert reservation["reservation_time"] == "19:00"
     assert database.waiting_requests(db_file) == []
+
+
+def test_reservations_by_status(tmp_path):
+    db_file = make_db(tmp_path)
+    assert database.reservations_by_status(db_file) == [
+        {"status": "confirmed", "reservations": 6},
+    ]
+
+
+def test_set_menu_price(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_menu_price(db_file, "Classic Burger", 17.99)
+    assert database.find_menu_item(db_file, "Classic Burger")["price"] == 17.99
+
+
+def test_set_menu_price_leaves_other_items(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_menu_price(db_file, "Classic Burger", 17.99)
+    assert database.find_menu_item(db_file, "Ribeye Steak")["price"] == 29.99
