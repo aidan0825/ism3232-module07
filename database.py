@@ -150,3 +150,14 @@ def set_menu_price(db_file, name, price):
         "UPDATE menu_items SET price = ? WHERE name = ?",
         (price, name),
     )
+
+
+def reset_database(db_file):
+    """Reset the database to its original sample data."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS menu_items")
+    conn.execute("DROP TABLE IF EXISTS reservations")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
