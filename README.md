@@ -1,6 +1,6 @@
 # Aidan's Bar and Grill Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/LMqKrmgXJhQ/0.jpg)](https://www.youtube.com/watch?v=LMqKrmgXJhQ)
 
 ## What it does
 
